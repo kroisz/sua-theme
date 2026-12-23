@@ -1,82 +1,25 @@
 /**
  * @name Sua
  * @author kroisz
- * @description Animated dark violet theme with a GIF background
- * @version 1.0.0
+ * @description Full-window GIF, dark glass panels, green ribbons, pink accents
+ * @version 2.0.0
  */
 
 :root {
-  /* Replace with your own direct .gif / .webp link (keep the quotes) */
   --sua-bg: url("https://raw.githubusercontent.com/kroisz/sua-theme/main/sua.gif");
-  --sua-dim: 0.55;          /* 0 = bright GIF, 1 = solid dark */
-  --sua-ink: 18, 13, 28;    /* panel color (RGB) */
-  --sua-accent: #b79cff;
-  --sua-glow: #ff8fc7;
+  --sua-dim: 0.35;              /* higher = darker GIF */
+  --sua-ink: 9, 14, 12;
+  --sua-green: 58, 122, 72;
+  --sua-pink: #e0779a;
 }
 
-/* Animated background */
 body {
   background:
     linear-gradient(rgba(var(--sua-ink), var(--sua-dim)), rgba(var(--sua-ink), var(--sua-dim))),
-    var(--sua-bg) center / cover fixed !important;
+    var(--sua-bg) center / cover no-repeat fixed #090e0c !important;
 }
 
-/* Let the background show through */
-.theme-dark, .theme-darker, .theme-midnight {
-  --background-primary: rgba(var(--sua-ink), 0.45);
-  --background-secondary: rgba(var(--sua-ink), 0.6);
-  --background-secondary-alt: rgba(var(--sua-ink), 0.7);
-  --background-tertiary: rgba(var(--sua-ink), 0.75);
-  --background-base-lowest: rgba(var(--sua-ink), 0.6);
-  --background-base-lower: rgba(var(--sua-ink), 0.45);
-  --background-base-low: rgba(var(--sua-ink), 0.35);
-  --background-surface-high: rgba(var(--sua-ink), 0.85);
-  --channeltextarea-background: rgba(var(--sua-ink), 0.7);
-  --brand-500: var(--sua-accent);
-  --text-link: var(--sua-glow);
-}
-
-#app-mount,
-[class*="appMount_"], [class*="app_"], [class*="bg_"],
-[class*="layers_"], [class*="layer_"], [class*="container_"] > [class*="base_"],
-[class*="chat_"], [class*="chatContent_"] {
-  background: transparent !important;
-}
-
-/* Breathing glow on the message box */
-[class*="channelTextArea_"] [class*="scrollableContainer_"] {
-  border: 1px solid var(--sua-accent);
-  animation: sua-breathe 4s ease-in-out infinite;
-}
-
-@keyframes sua-breathe {
-  0%, 100% { box-shadow: 0 0 4px var(--sua-accent); }
-  50%      { box-shadow: 0 0 16px var(--sua-glow); }
-}
-
-/* Gentle hover movement in the channel list */
-[class*="containerDefault_"] { transition: transform 0.2s ease; }
-[class*="containerDefault_"]:hover { transform: translateX(4px); }
-
-::selection { background: var(--sua-accent); color: #120d1c; }
-
-@media (prefers-reduced-motion: reduce) {
-  [class*="channelTextArea_"] [class*="scrollableContainer_"] { animation: none; }
-  [class*="containerDefault_"] { transition: none; }
-}
-body #app-mount {
-  background:
-    linear-gradient(rgba(var(--sua-ink), var(--sua-dim)), rgba(var(--sua-ink), var(--sua-dim))),
-    var(--sua-bg) center / cover no-repeat !important;
-}
-
-html body [class*="app_"], html body [class*="bg_"],
-html body [class*="layers_"], html body [class*="layer_"],
-html body [class*="page_"], html body [class*="chat_"],
-html body [class*="chatContent_"], html body [class*="sidebar_"] {
-  background: transparent !important;
-}
-/* Clear the panels covering the GIF */
+/* Clear Discord's solid layers */
 :root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh {
   --background-base-lowest: transparent !important;
   --background-base-lower: transparent !important;
@@ -88,14 +31,63 @@ html body [class*="chatContent_"], html body [class*="sidebar_"] {
   --background-tertiary: transparent !important;
   --bg-overlay-chat: transparent !important;
   --chat-background-default: transparent !important;
+  --background-surface-high: rgba(var(--sua-ink), 0.95) !important;
+  --brand-500: var(--sua-pink) !important;
+  --text-link: var(--sua-pink) !important;
 }
 
-html body :is(
-  [class*="base_"], [class*="content_"], [class*="guilds_"],
-  [class*="sidebarList_"], [class*="sidebar_"], [class*="privateChannels_"],
+html body :is(#app-mount,
+  [class*="appMount_"], [class*="app_"], [class*="bg_"], [class*="layers_"], [class*="layer_"],
+  [class*="base_"], [class*="content_"], [class*="page_"], [class*="chat_"], [class*="chatContent_"],
+  [class*="sidebar_"], [class*="sidebarList_"], [class*="guilds_"], [class*="privateChannels_"],
   [class*="tabBody_"], [class*="peopleColumn_"], [class*="nowPlayingColumn_"],
-  [class*="chat_"], [class*="chatContent_"], [class*="members_"],
-  [class*="membersWrap_"], [class*="title_"], [class*="scroller_"]
-) {
-  background: transparent !important;
+  [class*="members_"], [class*="membersWrap_"], [class*="title_"], [class*="scroller_"]
+) { background: transparent !important; }
+
+/* Dark glass so text stays readable */
+html body :is([class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], [class*="nowPlayingColumn_"]) {
+  background: rgba(var(--sua-ink), 0.6) !important;
+}
+html body :is([class*="panels_"], [class*="channelTextArea_"] [class*="scrollableContainer_"]) {
+  background: rgba(var(--sua-ink), 0.82) !important;
+  border: 1px solid rgba(var(--sua-green), 0.7);
+  border-radius: 8px;
+}
+[class*="message_"]:hover { background: rgba(var(--sua-ink), 0.55) !important; }
+
+/* Green category and role bars */
+[class*="containerDefault_"] [class*="mainContent_"]:has(h3),
+[class*="members_"] h3 {
+  background: linear-gradient(90deg, rgba(var(--sua-green), 0.6), rgba(var(--sua-green), 0.1));
+  border-radius: 6px;
+  padding-block: 4px;
+}
+
+/* Ribbons across the window */
+#app-mount::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  background:
+    linear-gradient(24deg, transparent 31%, rgba(var(--sua-green), 0.55) 31.2% 31.7%, transparent 31.9%),
+    linear-gradient(-38deg, transparent 67%, rgba(var(--sua-green), 0.45) 67.2% 67.5%, transparent 67.7%),
+    linear-gradient(58deg, transparent 83%, rgba(var(--sua-green), 0.4) 83.1% 83.4%, transparent 83.5%);
+}
+
+/* Drifting petals */
+#app-mount::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 999; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 5px 3px at 20% 30%, var(--sua-pink) 90%, transparent),
+    radial-gradient(ellipse 3px 5px at 70% 15%, var(--sua-pink) 90%, transparent),
+    radial-gradient(ellipse 4px 2px at 45% 75%, var(--sua-pink) 90%, transparent),
+    radial-gradient(ellipse 3px 2px at 88% 60%, var(--sua-pink) 90%, transparent);
+  background-size: 400px 400px;
+  opacity: 0.6;
+  animation: sua-fall 18s linear infinite;
+}
+@keyframes sua-fall { to { background-position: 400px 800px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #app-mount::after { animation: none; }
 }
