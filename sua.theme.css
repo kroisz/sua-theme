@@ -1,8 +1,8 @@
 /**
  * @name Sua
  * @author kroisz
- * @description Full-window GIF, dark glass panels, green ribbons, pink accents
- * @version 2.0.0
+ * @description Full-window GIF, dark glass panels, drifting petals, pink accents
+ * @version 3.0.0
  */
 
 :root {
@@ -44,12 +44,28 @@ html body :is(#app-mount,
   [class*="members_"], [class*="membersWrap_"], [class*="title_"], [class*="scroller_"]
 ) { background: transparent !important; }
 
+/* Clear every remaining solid layer in the main window */
+html body #app-mount [class*="app_"] :is(div, section, nav, main, aside, header, ul):not(
+  [class*="Badge"], [class*="badge"], [class*="pill"], [class*="Pill"], [class*="progress"], [class*="unread"]
+) { background-color: transparent !important; }
+
+html body #app-mount :is([class*="app_"], [class*="bg_"], [class*="base_"], [class*="sidebar"], [class*="guilds_"],
+  [class*="chat_"], [class*="container_"], [class*="nowPlayingColumn_"], [class*="title_"], [class*="bar_"])::before,
+html body #app-mount :is([class*="app_"], [class*="bg_"], [class*="base_"], [class*="sidebar"], [class*="guilds_"],
+  [class*="chat_"], [class*="container_"], [class*="nowPlayingColumn_"], [class*="title_"], [class*="bar_"])::after {
+  background: transparent !important;
+}
+.custom-theme-background, .custom-theme-background::before, .custom-theme-background::after {
+  --custom-theme-base-color: transparent !important;
+  background-image: none !important;
+}
+
 /* Dark glass so text stays readable */
 html body :is([class*="guilds_"], [class*="sidebarList_"], [class*="membersWrap_"], [class*="nowPlayingColumn_"]) {
-  background: rgba(var(--sua-ink), 0.6) !important;
+  background: rgba(var(--sua-ink), 0.3) !important;
 }
 html body :is([class*="panels_"], [class*="channelTextArea_"] [class*="scrollableContainer_"]) {
-  background: rgba(var(--sua-ink), 0.82) !important;
+  background: rgba(var(--sua-ink), 0.55) !important;
   border: 1px solid rgba(var(--sua-green), 0.7);
   border-radius: 8px;
 }
@@ -61,16 +77,6 @@ html body :is([class*="panels_"], [class*="channelTextArea_"] [class*="scrollabl
   background: linear-gradient(90deg, rgba(var(--sua-green), 0.6), rgba(var(--sua-green), 0.1));
   border-radius: 6px;
   padding-block: 4px;
-}
-
-/* Ribbons across the window */
-#app-mount::before {
-  content: "";
-  position: fixed; inset: 0; z-index: 999; pointer-events: none;
-  background:
-    linear-gradient(24deg, transparent 31%, rgba(var(--sua-green), 0.55) 31.2% 31.7%, transparent 31.9%),
-    linear-gradient(-38deg, transparent 67%, rgba(var(--sua-green), 0.45) 67.2% 67.5%, transparent 67.7%),
-    linear-gradient(58deg, transparent 83%, rgba(var(--sua-green), 0.4) 83.1% 83.4%, transparent 83.5%);
 }
 
 /* Drifting petals */
