@@ -64,3 +64,15 @@ body {
   [class*="channelTextArea_"] [class*="scrollableContainer_"] { animation: none; }
   [class*="containerDefault_"] { transition: none; }
 }
+body #app-mount {
+  background:
+    linear-gradient(rgba(var(--sua-ink), var(--sua-dim)), rgba(var(--sua-ink), var(--sua-dim))),
+    var(--sua-bg) center / cover no-repeat !important;
+}
+
+html body [class*="app_"], html body [class*="bg_"],
+html body [class*="layers_"], html body [class*="layer_"],
+html body [class*="page_"], html body [class*="chat_"],
+html body [class*="chatContent_"], html body [class*="sidebar_"] {
+  background: transparent !important;
+}
