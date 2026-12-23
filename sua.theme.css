@@ -1,0 +1,66 @@
+/**
+ * @name Sua
+ * @author your-name
+ * @description Animated dark violet theme with a GIF background
+ * @version 1.0.0
+ */
+
+:root {
+  /* Replace with your own direct .gif / .webp link (keep the quotes) */
+  --sua-bg: url("https://raw.githubusercontent.com/YOURNAME/sua-theme/main/sua.gif");
+  --sua-dim: 0.55;          /* 0 = bright GIF, 1 = solid dark */
+  --sua-ink: 18, 13, 28;    /* panel color (RGB) */
+  --sua-accent: #b79cff;
+  --sua-glow: #ff8fc7;
+}
+
+/* Animated background */
+body {
+  background:
+    linear-gradient(rgba(var(--sua-ink), var(--sua-dim)), rgba(var(--sua-ink), var(--sua-dim))),
+    var(--sua-bg) center / cover fixed !important;
+}
+
+/* Let the background show through */
+.theme-dark, .theme-darker, .theme-midnight {
+  --background-primary: rgba(var(--sua-ink), 0.45);
+  --background-secondary: rgba(var(--sua-ink), 0.6);
+  --background-secondary-alt: rgba(var(--sua-ink), 0.7);
+  --background-tertiary: rgba(var(--sua-ink), 0.75);
+  --background-base-lowest: rgba(var(--sua-ink), 0.6);
+  --background-base-lower: rgba(var(--sua-ink), 0.45);
+  --background-base-low: rgba(var(--sua-ink), 0.35);
+  --background-surface-high: rgba(var(--sua-ink), 0.85);
+  --channeltextarea-background: rgba(var(--sua-ink), 0.7);
+  --brand-500: var(--sua-accent);
+  --text-link: var(--sua-glow);
+}
+
+#app-mount,
+[class*="appMount_"], [class*="app_"], [class*="bg_"],
+[class*="layers_"], [class*="layer_"], [class*="container_"] > [class*="base_"],
+[class*="chat_"], [class*="chatContent_"] {
+  background: transparent !important;
+}
+
+/* Breathing glow on the message box */
+[class*="channelTextArea_"] [class*="scrollableContainer_"] {
+  border: 1px solid var(--sua-accent);
+  animation: sua-breathe 4s ease-in-out infinite;
+}
+
+@keyframes sua-breathe {
+  0%, 100% { box-shadow: 0 0 4px var(--sua-accent); }
+  50%      { box-shadow: 0 0 16px var(--sua-glow); }
+}
+
+/* Gentle hover movement in the channel list */
+[class*="containerDefault_"] { transition: transform 0.2s ease; }
+[class*="containerDefault_"]:hover { transform: translateX(4px); }
+
+::selection { background: var(--sua-accent); color: #120d1c; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="channelTextArea_"] [class*="scrollableContainer_"] { animation: none; }
+  [class*="containerDefault_"] { transition: none; }
+}
