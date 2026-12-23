@@ -76,3 +76,26 @@ html body [class*="page_"], html body [class*="chat_"],
 html body [class*="chatContent_"], html body [class*="sidebar_"] {
   background: transparent !important;
 }
+/* Clear the panels covering the GIF */
+:root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh {
+  --background-base-lowest: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-lower-alt: transparent !important;
+  --background-base-low: transparent !important;
+  --background-primary: transparent !important;
+  --background-secondary: transparent !important;
+  --background-secondary-alt: transparent !important;
+  --background-tertiary: transparent !important;
+  --bg-overlay-chat: transparent !important;
+  --chat-background-default: transparent !important;
+}
+
+html body :is(
+  [class*="base_"], [class*="content_"], [class*="guilds_"],
+  [class*="sidebarList_"], [class*="sidebar_"], [class*="privateChannels_"],
+  [class*="tabBody_"], [class*="peopleColumn_"], [class*="nowPlayingColumn_"],
+  [class*="chat_"], [class*="chatContent_"], [class*="members_"],
+  [class*="membersWrap_"], [class*="title_"], [class*="scroller_"]
+) {
+  background: transparent !important;
+}
