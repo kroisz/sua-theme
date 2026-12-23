@@ -7,7 +7,7 @@
 
 :root {
   /* Replace with your own direct .gif / .webp link (keep the quotes) */
-  --sua-bg: url("https://raw.githubusercontent.com/YOURNAME/sua-theme/main/sua.gif");
+  --sua-bg: url("https://raw.githubusercontent.com/kroisz/sua-theme/main/sua.gif");
   --sua-dim: 0.55;          /* 0 = bright GIF, 1 = solid dark */
   --sua-ink: 18, 13, 28;    /* panel color (RGB) */
   --sua-accent: #b79cff;
